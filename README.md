@@ -37,7 +37,7 @@
   <a href="https://github.com/3C-SCSU/Avatar">
     <img src="https://avatars.githubusercontent.com/u/114175379?v=4" alt="Logo" width="80" height="80">
   </a>
-  <h1 align="center">Avatar</h1>
+  <h1 align="center">Tellekynezix</h1>
 
 
 
@@ -45,7 +45,7 @@
     Brainwave Machine Learning for drones and robots. Moving the world with your mind. 
     <br />
     <br />
-    <a href="https://github.com/3C-SCSU/Avatar/tree/main/BCI"><strong>BCI News »</strong></a>
+    <a href="https://github.com/Avanznow/Tellekynezix/tree/main/BCI"><strong>BCI News »</strong></a>
     <br />
     <br />
     <a href="https://www.youtube.com/@3CSCSU"><strong>Videos »</strong></a>
@@ -137,6 +137,8 @@ There several components to the software. The *server* directory handles operati
 
 <a href="https://shop.openbci.com/products/ultracortex-mark-iv" > OpenBCI Headset </a> with <a href="https://shop.openbci.com/products/cyton-daisy-biosensing-boards-16-channel" > Cyton 16 Channel board </a>
 
+<a href="https://neurosity.co" > Neurosity Headset </a>
+
 <a href = "https://www.amazon.com/DJI-CP-TL-00000026-02-Tello-EDU/dp/B07TZG2NNT?ref_=ast_sto_dp" > DJI Tello Edu Drone </a> 
 
 
@@ -162,7 +164,7 @@ TODO: Update this section with a walkthrough on sparse checkout
 -->
  Clone the repo  (use sparse checkout if only wanting to run the client app for live demos)
    ```sh
-   git clone https://github.com/3C-SCSU/Avatar.git
+   git clone https://github.com/Avanznow/Tellekynezix.git
    ```
 
 #### Updating your local Avatar
@@ -193,7 +195,7 @@ git remote -v
 
 If you haven't added the upstream repository, you can add it with:<br>
 ```sh
-git remote add upstream https://github.com/3C-SCSU/Avatar
+git remote add upstream https://github.com/Avanznow/Tellekynezix
 ```
 
 Fetch the changes from the upstream repository:<br>
@@ -379,7 +381,7 @@ Discord: https://discord.gg/mxbQ7HpPjq
 
 YouTube: https://www.youtube.com/@3CSCSU
 
-Project Link: [https://github.com/3C-SCSU/Avatar](https://github.com/3C-SCSU/Avatar)
+Project Link: [https://github.com/Avanznow/Tellekynezix](https://github.com/Avanznow/Tellekynezix)
 
 Cloud Computing Club: [Huskies-Connect](https://huskiesconnect.stcloudstate.edu/organization/3c)
 
@@ -390,7 +392,7 @@ Cloud Computing Club: [Huskies-Connect](https://huskiesconnect.stcloudstate.edu/
 <!-- ACKNOWLEDGMENTS -->
 ## Acknowledgments
 
-* []() Dr. A. Cavalcanti - Faculty Advisor for #3C-SCSU
+* []() [Dr. Adriano Cavalcanti](https://www.adrianocavalcanti.org)- Faculty Advisor for #3C-SCSU
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

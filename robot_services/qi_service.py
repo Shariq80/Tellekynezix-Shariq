@@ -262,6 +262,45 @@ class QiRobotService(RobotService):
                 self._connected = False
             raise RobotConnectionError(f"SDK status check failed: {exc}") from exc
 
+    async def inspect_identity(self) -> dict:
+        """Read ALSystem name/version only; unavailable fields remain explicit."""
+        session = self._require_connection()
+        result = {}
+        for key, method_name in (("robot_name", "robotName"), ("system_version", "systemVersion")):
+            try:
+                proxy = await self._call(session, session.service, "ALSystem")
+                value = await self._call(session, getattr(proxy, method_name))
+                self._check_session(session)
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError("Expected nonempty SDK identity string")
+                result[key] = {"value": value, "error": None}
+            except (_QiCallError, AttributeError, ValueError) as exc:
+                self._check_session(session)
+                if not (await self.get_status()).connected:
+                    raise RobotConnectionError("Connection lost during identity inspection") from exc
+                result[key] = {"value": None, "error": str(exc)}
+        return result
+
+    async def inspect_services(self) -> dict[str, bool]:
+        """Resolve known service names without invoking motion or camera methods.
+
+        Availability is not proof of readiness to move or camera compatibility.
+        Connection loss aborts inspection rather than reporting missing services.
+        """
+        session = self._require_connection()
+        found = {}
+        for name in ("ALBattery", "ALMemory", "ALRobotPosture", "ALMotion", "ALVideoDevice"):
+            try:
+                await self._call(session, session.service, name)
+                self._check_session(session)
+                found[name] = True
+            except _QiCallError:
+                self._check_session(session)
+                if not (await self.get_status()).connected:
+                    raise RobotConnectionError("Connection lost during service inspection")
+                found[name] = False
+        return found
+
     async def _read_memory_sample(
         self, session, group: str, keys: dict[str, str], units: str | dict[str, str], *,
         sonar: bool = False, minimum: float | None = None,

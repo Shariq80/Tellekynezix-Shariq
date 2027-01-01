@@ -1,6 +1,8 @@
 # qi hardware adapter
 
 See the [public service API](API.md) for method signatures and telemetry fields.
+For offline preparation and staged robot access, see the
+[readiness checker and first-connection checklist](READINESS.md).
 
 `QiRobotService` implements the shared `RobotService` interface for connection,
 session status and individual battery snapshots. No qi SDK is imported until
@@ -30,7 +32,7 @@ Constructing/importing the adapter does not connect to a robot.
   or invalid.
 - The adapter reads existing sonar values from ALMemory. Sonar capture and
   freshness depend on the robot's configuration and still require physical
-  verification. The documented NAO V6 detection range is 0.20–0.80 m.
+  verification. The documented NAO V6 detection range is 0.20â€“0.80 m.
 - Foot FSR reads use one `ALMemory.getListData` call for the four corner
   sensors on each foot. The snapshot reports approximate loads in `kg`,
   with names such as `left_front_left` and `right_rear_right`.
@@ -42,7 +44,8 @@ Constructing/importing the adapter does not connect to a robot.
   `RHand` use unit `ratio`, from 0 (closed) to 1 (open).
   `LHipYawPitch` represents the shared hip actuator.
 - The diagnostics CLI uses read-only mode. The posture API is opt-in with
-  `enable_posture=True`. Walking and turning are outside this adapter's scope.
+  `enable_posture=True`. Walking and turning are outside this adapter's scope; the separate
+  [opt-in QiMotionService](MOTION.md) adds mocked-test locomotion support.
 - `stream_telemetry(interval)` starts with an immediate read, waits at least
   `interval` seconds between reads, and ends when its session is explicitly
   disconnected. Transport errors propagate to the consumer.
@@ -118,3 +121,10 @@ exercises these posture results using a local service.
 - Battery API mapping to verify: https://doc.aldebaran.com/2-8/naoqi/sensors/albattery-api.html
 - Legacy installation guide: https://doc.aldebaran.com/2-8/dev/python/install_guide.html
 - Modern published package files: https://pypi.org/project/qi/#files
+
+## First physical session tools
+
+See the [deployment guide and staged validation procedure](../docs/HARDWARE_DEPLOYMENT.md).
+`tools/validate_hardware.py` defaults to inspection and requires explicit supervisor/
+host confirmation flags for camera acquisition, posture, short movement, or Stop.
+The flags do not certify conditions or implement robot-side ownership/watchdogs.
