@@ -185,7 +185,7 @@ class BrainwavesBackend(QObject):
         self.is_flying = False
 
         self.solochain_bridge = SolochainCloudAPI()
-        self.use_simulated_drone = True # set to True for drone_01 simulation
+        self.use_simulated_drone = False # set to True for drone_01 simulation
         self._telemetry_queue = queue.Queue()
         self._telemetry_worker = threading.Thread(target=self._telemetry_loop, daemon=True)
         self._telemetry_worker.start()
